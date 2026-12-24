@@ -2,8 +2,9 @@
 
 The Cideworks company site: landing page at `/` and the Simple POS product page at `/pos/`.
 
-Stack: vanilla HTML/CSS, no build step, no JavaScript (per `engineering/conventions.md` stack rule 1).
-Every page is plain semantic HTML with one shared stylesheet (`styles.css`).
+Stack: vanilla HTML/CSS, no build step (per `engineering/conventions.md` stack rule 1).
+Every page is plain semantic HTML with one shared stylesheet (`styles.css`); the
+only JavaScript is `analytics.js`, a small PostHog loader.
 
 ## Pages
 
@@ -28,6 +29,20 @@ root to GitHub Pages. Custom domain `cideworks.com` is bound in repo Settings �
 - Text-only wordmark, weight ≥ 600.
 - Cideworks five-colour palette; white canvas, one or two accents per screen, status colours keep their mapping (red = CTA/error, amber = warn/soon, moss = success/live, blue = links/info).
 - Voice: plain-spoken builder, US English, no emoji, no exclamation marks.
-- No analytics, no third-party scripts, no cookies.
+- No third-party scripts or cookies beyond the PostHog analytics loader.
+
+## Analytics
+
+`analytics.js` loads PostHog (`posthog-js` via the official snippet) on every page.
+
+- **Project:** Cideworks, project 416186 on **EU Cloud** (`https://eu.posthog.com`, ingestion `https://eu.i.posthog.com`). Host and project id live in `posthog.json`; the public project token is at the top of `analytics.js`.
+- **Privacy config:** `person_profiles: "identified_only"`, `autocapture: false`, `disable_session_recording: true`, `respect_dnt: true`. No personal data is sent; anonymous pageviews and click events only.
+- **Events:** `$pageview` (automatic), plus link clicks marked with `data-ph-event`:
+  - `demo_click` — any link to `pos.cideworks.com`
+  - `gumroad_click` — any link to the Gumroad listing/profile
+  - `fm_kit_interest` — the Foundation Models kit mailto on the landing page
+- Local previews (`localhost`, `127.0.0.1`) never send events.
+- **Querying:** `hog query run "select event, count() from events group by event"` (logged in via the `hog` CLI; see `AGENTS.md`).
+- **Warehouse:** the site has no database or third-party services to connect, so no data warehouse sources are attached. Connect sources later from PostHog → Data warehouse if needed.
 
 © 2026 Cideworks
