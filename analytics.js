@@ -40,6 +40,7 @@
   posthog.init(POSTHOG_TOKEN, {
     api_host: POSTHOG_HOST,
     defaults: "2026-08-30",
+    capture_pageview: true,
     person_profiles: "identified_only",
     autocapture: false,
     disable_session_recording: true,
