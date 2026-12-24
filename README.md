@@ -37,7 +37,7 @@ root to GitHub Pages. Custom domain `cideworks.com` is bound in repo Settings �
 
 - **Project:** Cideworks, project 416186 on **EU Cloud** (`https://eu.posthog.com`, ingestion `https://eu.i.posthog.com`). Host and project id live in `posthog.json`; the public project token is at the top of `analytics.js`.
 - **Privacy config:** `person_profiles: "identified_only"`, `autocapture: false`, `disable_session_recording: true`, `respect_dnt: true`. No personal data is sent; anonymous pageviews and click events only.
-- **Events:** `$pageview` (automatic), plus link clicks marked with `data-ph-event`:
+- **Events:** `$pageview` (on every page load), plus PostHog's automatic `$pageleave` and `$web_vitals`, and link clicks marked with `data-ph-event`:
   - `demo_click` — any link to `pos.cideworks.com`
   - `gumroad_click` — any link to the Gumroad listing/profile
   - `fm_kit_interest` — the Foundation Models kit mailto on the landing page
