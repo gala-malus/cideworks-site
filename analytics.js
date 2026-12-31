@@ -2,8 +2,8 @@
  *
  * The project token is a public client-side key (it is designed to ship in
  * page source). No personal data, no session replay, no third-party cookies;
- * DNT is respected. Events: $pageview (automatic), demo_click, gumroad_click,
- * fm_kit_interest — triggered by [data-ph-event] links.
+ * Events: $pageview (automatic), demo_click, gumroad_click,
+ * shard_click — triggered by [data-ph-event] links.
  */
 (function () {
   var POSTHOG_TOKEN = "phc_p6QdTQDMW7L5VJP6hn7KPM5YWpXoreBoftsrw8yUUDLY";
