@@ -15,6 +15,7 @@
   --moss: #43aa8b;
   --moss-ink: #2e7a63;
   --blue: #277da1;       /* AA on white (4.63:1) */
+  --on-accent: #ffffff;  /* labels/knobs on accent fills — fixed in both themes */
 
   /* Status banner surfaces/foregrounds (POS values; derived from canvas + accent). */
   --info-surface: color-mix(in srgb, var(--blue) 10%, var(--white));
@@ -631,7 +632,7 @@ p { margin: 0; }
 }
 .switch input:checked + .track::after {
   transform: translateX(31px);
-  background: var(--white);
+  background: var(--on-accent);
 }
 .switch input:focus-visible + .track {
   outline: 3px solid var(--red-deep);
