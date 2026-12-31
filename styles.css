@@ -16,10 +16,53 @@
   --moss-ink: #2e7a63;
   --blue: #277da1;       /* AA on white (4.63:1) */
 
-  --radius: 14px;
+  /* Status banner surfaces/foregrounds (POS values; derived from canvas + accent). */
+  --info-surface: color-mix(in srgb, var(--blue) 10%, var(--white));
+  --info-fg: #1d5f7d;
+  --success-surface: color-mix(in srgb, var(--moss) 12%, var(--white));
+  --success-fg: #2e7a63;
+  --warning-surface: color-mix(in srgb, var(--amber) 12%, var(--white));
+  --warning-fg: #8a5a10;
+  --danger-surface: color-mix(in srgb, var(--red) 10%, var(--white));
+  --danger-fg: #c62a30;
+
+  /* Elevation scale (POS): chip < floating < popover < surface < overlay. */
+  --elevation-chip: 0 1px 2px rgb(24 24 24 / 0.12);
+  --elevation-floating: 0 2px 8px rgb(24 24 24 / 0.1), 0 0 0 0.5px rgb(24 24 24 / 0.08);
+  --elevation-popover: 0 4px 16px rgb(24 24 24 / 0.08), 0 1px 4px rgb(24 24 24 / 0.06);
+  --elevation-surface: 0 8px 24px rgb(24 24 24 / 0.1), 0 1px 4px rgb(24 24 24 / 0.06);
+  --elevation-overlay: 0 16px 40px rgb(24 24 24 / 0.12), 0 4px 12px rgb(24 24 24 / 0.08);
+
+  /* Radius scale (POS): soft corners, 16px default. */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-2xl: 24px;
+  --radius: 1rem;
   --max: 1080px;
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Dark theme — same hues, dark neutral canvas (never pure black), lighter
+   status text to keep AA against the dark canvas. */
+.dark {
+  --white: #16181d;
+  --ink: #f3f4f6;
+  --muted: #a8afba;
+  --line: #343941;
+  --surface: #1e2126;
+
+  --info-surface: color-mix(in srgb, var(--blue) 22%, var(--white));
+  --info-fg: #8ec7e4;
+  --success-surface: color-mix(in srgb, var(--moss) 22%, var(--white));
+  --success-fg: #7fd4bb;
+  --warning-surface: color-mix(in srgb, var(--amber) 20%, var(--white));
+  --warning-fg: #f6b667;
+  --danger-surface: color-mix(in srgb, var(--red) 20%, var(--white));
+  --danger-fg: #ff9b9d;
 }
 
 * { box-sizing: border-box; }
@@ -42,7 +85,7 @@ a { color: var(--blue); }
 a:hover { color: #1f6485; }
 
 :focus-visible {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--red-deep);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -135,7 +178,7 @@ p { margin: 0; }
   justify-content: center;
   gap: 8px;
   padding: 13px 22px;
-  border-radius: 10px;
+  border-radius: var(--radius);
   border: 1.5px solid transparent;
   font: inherit;
   font-weight: 650;
@@ -483,24 +526,21 @@ p { margin: 0; }
 
 /* ---------- Shared UI components ---------- */
 
-/* Banners — inline notices. Left accent stripe carries the status colour;
-   text stays neutral. Title + explanation. */
+/* Banners — inline notices. Tinted status surface with status-coloured text
+   (POS Notice design). Title + explanation. */
 .banner {
   display: flex;
   gap: 14px;
   align-items: flex-start;
-  border: 1.5px solid var(--line);
-  border-left: 4px solid var(--blue);
   border-radius: var(--radius);
-  background: var(--surface);
   padding: 16px 18px;
 }
-.banner strong { display: block; color: var(--ink); font-size: 0.98rem; margin-bottom: 2px; }
-.banner p { color: var(--muted); font-size: 0.92rem; }
-.banner-info { border-left-color: var(--blue); }
-.banner-ok { border-left-color: var(--moss); }
-.banner-warn { border-left-color: var(--amber); }
-.banner-err { border-left-color: var(--red); }
+.banner strong { display: block; color: inherit; font-size: 0.98rem; margin-bottom: 2px; }
+.banner p { color: inherit; opacity: 0.85; font-size: 0.92rem; }
+.banner-info { background: var(--info-surface); color: var(--info-fg); }
+.banner-ok { background: var(--success-surface); color: var(--success-fg); }
+.banner-warn { background: var(--warning-surface); color: var(--warning-fg); }
+.banner-err { background: var(--danger-surface); color: var(--danger-fg); }
 
 /* Card subsections — sections inside a card separated by rules. */
 .card-section {
@@ -514,13 +554,12 @@ p { margin: 0; }
 .card-section h3 { font-size: 1.05rem; }
 .card-section:last-child { padding-bottom: 24px; }
 
-/* Buttons — disabled state */
+/* Buttons — disabled state (POS): non-interactive at 50% opacity. */
 .btn:disabled,
 .btn[aria-disabled="true"] {
-  opacity: 0.45;
-  cursor: not-allowed;
+  opacity: 0.5;
+  pointer-events: none;
 }
-.btn:disabled:active { transform: none; }
 
 /* Text input */
 .input {
@@ -528,7 +567,7 @@ p { margin: 0; }
   color: var(--ink);
   background: var(--white);
   border: 1.5px solid #d7dbe0;
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 11px 14px;
   width: 100%;
   max-width: 320px;
@@ -544,7 +583,7 @@ p { margin: 0; }
   color: var(--ink);
   background: var(--white);
   border: 1.5px solid #d7dbe0;
-  border-radius: 10px;
+  border-radius: var(--radius);
   padding: 11px 36px 11px 14px;
   cursor: pointer;
   appearance: none;
@@ -555,7 +594,7 @@ p { margin: 0; }
 .select:hover { border-color: #b8bec6; }
 .select:disabled { opacity: 0.6; cursor: not-allowed; background-color: var(--surface); }
 
-/* Toggle switch — real checkbox, keyboard accessible */
+/* Toggle switch — real checkbox, keyboard accessible. On = accent (POS). */
 .switch {
   position: relative;
   display: inline-flex;
@@ -568,28 +607,34 @@ p { margin: 0; }
 .switch .track {
   position: relative;
   flex-shrink: 0;
-  width: 44px;
-  height: 26px;
+  width: 56px;
+  height: 32px;
   border-radius: 999px;
-  background: #d7dbe0;
+  background: var(--surface);
+  border: 1.5px solid #d7dbe0;
   transition: background-color 0.15s ease;
 }
 .switch .track::after {
   content: "";
   position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 20px;
-  height: 20px;
+  top: 8px;
+  left: 6px;
+  width: 13px;
+  height: 13px;
   border-radius: 50%;
-  background: var(--white);
-  box-shadow: 0 1px 2px rgba(31, 41, 55, 0.25);
+  background: var(--ink);
   transition: transform 0.15s ease;
 }
-.switch input:checked + .track { background: var(--moss); }
-.switch input:checked + .track::after { transform: translateX(18px); }
+.switch input:checked + .track {
+  background: var(--red-deep);
+  border-color: transparent;
+}
+.switch input:checked + .track::after {
+  transform: translateX(31px);
+  background: var(--white);
+}
 .switch input:focus-visible + .track {
-  outline: 3px solid var(--blue);
+  outline: 3px solid var(--red-deep);
   outline-offset: 3px;
 }
 .switch input:disabled + .track { opacity: 0.5; }

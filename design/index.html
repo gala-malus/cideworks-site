@@ -96,7 +96,7 @@
 
       <section aria-labelledby="banners">
         <h2 id="banners">Banners</h2>
-        <p>Inline notices with a left accent stripe carrying the status colour. Text stays neutral. One banner per view, top of the content it refers to.</p>
+        <p>Tinted status surface with status-coloured text (the POS Notice pattern). One banner per view, top of the content it refers to. The words carry the meaning — never colour alone.</p>
         <div style="display:grid;gap:.75rem;margin-top:.75rem">
           <div class="banner banner-info"><div><strong>Heads up</strong><p>Neutral info: something the user should know before acting.</p></div></div>
           <div class="banner banner-ok"><div><strong>Saved</strong><p>Success: the action they just took worked.</p></div></div>
@@ -126,7 +126,7 @@
 
       <section aria-labelledby="buttons">
         <h2 id="buttons">Buttons</h2>
-        <p>Primary action is Cider Red, one per view. Disabled buttons keep their place at 45% opacity with a not-allowed cursor — never hidden, so layout doesn't jump.</p>
+        <p>Primary action is Cider Red, one per view. Disabled buttons stay in place at 50% opacity and become non-interactive — never hidden, so layout doesn't jump.</p>
         <div class="demo-row">
           <a class="btn btn-primary" href="#">Primary action</a>
           <a class="btn btn-secondary" href="#">Secondary</a>
@@ -157,6 +157,27 @@
           <select class="select" disabled aria-label="Disabled dropdown example">
             <option>Dropdown, disabled</option>
           </select>
+        </div>
+      </section>
+      <section aria-labelledby="dark">
+        <h2 id="dark">Dark theme</h2>
+        <p>Same hues on a dark neutral canvas — never pure black. Status text lightens to keep WCAG AA against the dark canvas; CTA fills stay saturated with white labels.</p>
+        <div class="dark" style="border-radius:var(--radius);padding:1.5rem;margin-top:.75rem;border:1px solid var(--line);color:var(--ink)">
+          <div class="swatches" style="grid-template-columns:repeat(auto-fill,minmax(130px,1fr))">
+            <div class="swatch"><div class="chip" style="background:var(--white);border-bottom:1px solid var(--line)"></div><div class="meta"><div class="name">Canvas</div><div class="hex">#16181D</div></div></div>
+            <div class="swatch"><div class="chip" style="background:var(--surface)"></div><div class="meta"><div class="name">Surface</div><div class="hex">#1E2126</div></div></div>
+            <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><div class="name">Ink</div><div class="hex">#F3F4F6</div></div></div>
+            <div class="swatch"><div class="chip" style="background:var(--line)"></div><div class="meta"><div class="name">Line</div><div class="hex">#343941</div></div></div>
+          </div>
+          <div style="display:grid;gap:.75rem;margin-top:1rem">
+            <div class="banner banner-info"><div><strong>Heads up</strong><p>Status surfaces derive from the accent mixed into the canvas.</p></div></div>
+            <div class="banner banner-err"><div><strong>That didn't work</strong><p>Status text lightens for contrast on the dark canvas.</p></div></div>
+          </div>
+          <div class="demo-row">
+            <a class="btn btn-primary" href="#">Primary action</a>
+            <a class="btn btn-secondary" href="#">Secondary</a>
+            <label class="switch"><input type="checkbox" checked><span class="track"></span>Toggle on</label>
+          </div>
         </div>
       </section>
     </div>
