@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cideworks — Design System</title>
+  <meta name="description" content="The Cideworks design system: colour tokens, type scale, shape and component rules, rendered live.">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* Page layout only — all tokens come from ../styles.css */
+    main { padding: 2.5rem 0 4rem; }
+    section { margin-bottom: 3rem; }
+    h2 { border-bottom: 1px solid var(--line); padding-bottom: .4rem; }
+    .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
+    .swatch { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .swatch .chip { height: 72px; }
+    .swatch .meta { padding: .6rem .8rem; background: var(--white); }
+    .swatch .name { font-weight: 600; font-size: .95rem; }
+    .swatch .hex { font-family: var(--mono); font-size: .8rem; color: var(--muted); }
+    table { border-collapse: collapse; width: 100%; margin-top: .75rem; }
+    th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); font-size: .95rem; }
+    th { color: var(--muted); font-weight: 600; }
+    code { font-family: var(--mono); font-size: .85em; background: var(--surface); padding: .1em .35em; border-radius: 6px; }
+    .type-hero { font-size: 2.5rem; font-weight: 700; line-height: 1.2; margin: .3rem 0; }
+    .type-h2 { font-size: 1.5rem; font-weight: 700; margin: .3rem 0; }
+    .type-h3 { font-size: 1.17rem; font-weight: 600; margin: .3rem 0; }
+    .type-body { margin: .3rem 0; }
+    .type-small { font-size: .9rem; color: var(--muted); margin: .3rem 0; }
+    .type-eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .06em; color: var(--blue); text-transform: uppercase; margin: .3rem 0; }
+    .demo-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: .75rem; }
+    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; max-width: 26rem; margin-top: .75rem; }
+    .badge { display: inline-block; border-radius: 999px; padding: .2rem .8rem; font-size: .85rem; font-weight: 600; }
+    .badge-ok { background: var(--moss); color: #fff; }
+    .badge-warn { background: var(--amber); color: #fff; }
+    .badge-err { background: var(--red-deep); color: #fff; }
+    .badge-info { background: var(--blue); color: #fff; }
+    .status-note { font-size: .9rem; color: var(--muted); margin-top: .75rem; }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="wrap">
+    <header class="site-header">
+      <a class="brand" href="../">Cideworks</a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="../pos/">Simple POS</a>
+        <a href="https://github.com/gala-malus" rel="noopener">GitHub</a>
+        <a href="mailto:gala@cideworks.com">Contact</a>
+      </nav>
+    </header>
+  </div>
+
+  <main id="main">
+    <div class="wrap">
+      <span class="eyebrow">Design system</span>
+      <h1>How Cideworks looks.</h1>
+      <p class="lead">The tokens and rules behind every Cideworks product, rendered live. The rules live in the
+        <a href="https://github.com/gala-malus/cideworks/blob/main/design/design-system.md">handbook repo</a> — comment on changes there via pull request.</p>
+
+      <section aria-labelledby="colour">
+        <h2 id="colour">Colour</h2>
+        <p>White canvas, neutral ink, five brand accents used sparingly — at most one or two per screen. The status mapping never changes: <strong>red = error, amber = warning, moss = success, blue = info/link</strong>.</p>
+        <div class="swatches">
+          <div class="swatch"><div class="chip" style="background:var(--white);border-bottom:1px solid var(--line)"></div><div class="meta"><div class="name">White</div><div class="hex">#FFFFFF · canvas</div></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--red)"></div><div class="meta"><div class="name">Cider Red</div><div class="hex">#F94144 · accent/error</div></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--red-deep)"></div><div class="meta"><div class="name">Cider Red Deep</div><div class="hex">#D92D34 · text-safe red</div></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--amber)"></div><div class="meta"><div class="name">Amber</div><div class="hex">#F8961E · warning</div></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--moss)"></div><div class="meta"><div class="name">Moss</div><div class="hex">#43AA8B · success</div></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--blue)"></div><div class="meta"><div class="name">Deep Blue</div><div class="hex">#277DA1 · links/info</div></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--ink)"></div><div class="meta"><div class="name">Ink</div><div class="hex">#1F2937 · primary text</div></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--muted)"></div><div class="meta"><div class="name">Muted</div><div class="hex">#5B6472 · secondary text</div></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--line)"></div><div class="meta"><div class="name">Line</div><div class="hex">#E6E8EB · borders</div></div></div>
+          <div class="swatch"><div class="chip" style="background:var(--surface);border-bottom:1px solid var(--line)"></div><div class="meta"><div class="name">Surface</div><div class="hex">#F6F7F8 · cards</div></div></div>
+        </div>
+        <p class="status-note">Text contrast ≥ WCAG AA. Use the <code>-deep</code>/<code>-ink</code> variants when colour carries text; raw accents are for fills and borders. Dark mode: not yet defined — needs its own decision entry.</p>
+      </section>
+
+      <section aria-labelledby="status">
+        <h2 id="status">Status badges</h2>
+        <div class="demo-row">
+          <span class="badge badge-ok">Success</span>
+          <span class="badge badge-warn">Warning</span>
+          <span class="badge badge-err">Error</span>
+          <span class="badge badge-info">Info</span>
+        </div>
+      </section>
+
+      <section aria-labelledby="type">
+        <h2 id="type">Type</h2>
+        <p>System font stack only — no webfonts. Base 17px / line-height 1.55, scale ≈ 1.25.</p>
+        <div class="type-eyebrow">Eyebrow</div>
+        <div class="type-hero">Hero / h1 — 40px bold</div>
+        <div class="type-h2">h2 — 24px bold</div>
+        <div class="type-h3">h3 — 19px semibold</div>
+        <p class="type-body">Body — 17px regular. Plain, dry, specific copy; buttons are verbs.</p>
+        <p class="type-small">Small / note — 14px, muted colour.</p>
+      </section>
+
+      <section aria-labelledby="buttons">
+        <h2 id="buttons">Buttons &amp; shape</h2>
+        <p>Radius 14px for cards, inputs and buttons; pills for badges. Flat by default — borders over shadows.</p>
+        <div class="demo-row">
+          <a class="btn btn-primary" href="#">Primary action</a>
+          <a class="btn btn-secondary" href="#">Secondary</a>
+        </div>
+        <div class="card">
+          <h3>Card surface</h3>
+          <p class="type-small" style="margin:0">Surface fill, 1px line border, 14px radius, 1.25rem padding. One primary action per view, always Cider Red.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div class="wrap">
+    <footer class="site-footer">
+      <p>Rules: <a href="https://github.com/gala-malus/cideworks/blob/main/design/design-system.md">design/design-system.md</a> · Change it by pull request.</p>
+    </footer>
+  </div>
+</body>
+</html>
