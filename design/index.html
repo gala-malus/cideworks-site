@@ -30,12 +30,7 @@
     .type-small { font-size: .9rem; color: var(--muted); margin: .3rem 0; }
     .type-eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .06em; color: var(--blue); text-transform: uppercase; margin: .3rem 0; }
     .demo-row { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; margin-top: .75rem; }
-    .card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; max-width: 26rem; margin-top: .75rem; }
-    .badge { display: inline-block; border-radius: 999px; padding: .2rem .8rem; font-size: .85rem; font-weight: 600; }
-    .badge-ok { background: var(--moss); color: #fff; }
-    .badge-warn { background: var(--amber); color: #fff; }
-    .badge-err { background: var(--red-deep); color: #fff; }
-    .badge-info { background: var(--blue); color: #fff; }
+    .card { border-radius: var(--radius); max-width: 26rem; margin-top: .75rem; }
     .status-note { font-size: .9rem; color: var(--muted); margin-top: .75rem; }
   </style>
 </head>
@@ -99,16 +94,69 @@
         <p class="type-small">Small / note — 14px, muted colour.</p>
       </section>
 
+      <section aria-labelledby="banners">
+        <h2 id="banners">Banners</h2>
+        <p>Inline notices with a left accent stripe carrying the status colour. Text stays neutral. One banner per view, top of the content it refers to.</p>
+        <div style="display:grid;gap:.75rem;margin-top:.75rem">
+          <div class="banner banner-info"><div><strong>Heads up</strong><p>Neutral info: something the user should know before acting.</p></div></div>
+          <div class="banner banner-ok"><div><strong>Saved</strong><p>Success: the action they just took worked.</p></div></div>
+          <div class="banner banner-warn"><div><strong>Check this</strong><p>Warning: proceed carefully — recoverable if ignored.</p></div></div>
+          <div class="banner banner-err"><div><strong>That didn't work</strong><p>Error: says what happened and what to do next. Never "Oops".</p></div></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="cards">
+        <h2 id="cards">Cards &amp; subsections</h2>
+        <p>Cards split into sections separated by hairline rules. One primary action per card, always Cider Red.</p>
+        <div class="card" style="margin-top:.75rem;max-width:26rem">
+          <div class="card-section">
+            <h3>Card title</h3>
+            <p class="type-small" style="margin:0">Surface explanation text for the card as a whole.</p>
+          </div>
+          <div class="card-section">
+            <h3>Subsection</h3>
+            <p class="type-small" style="margin:0">Related controls grouped under their own heading.</p>
+            <div class="demo-row" style="margin-top:0">
+              <span class="badge badge-ok">Enabled</span>
+              <span class="badge badge-err">Disabled</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section aria-labelledby="buttons">
-        <h2 id="buttons">Buttons &amp; shape</h2>
-        <p>Radius 14px for cards, inputs and buttons; pills for badges. Flat by default — borders over shadows.</p>
+        <h2 id="buttons">Buttons</h2>
+        <p>Primary action is Cider Red, one per view. Disabled buttons keep their place at 45% opacity with a not-allowed cursor — never hidden, so layout doesn't jump.</p>
         <div class="demo-row">
           <a class="btn btn-primary" href="#">Primary action</a>
           <a class="btn btn-secondary" href="#">Secondary</a>
+          <button class="btn btn-primary" type="button" disabled>Primary, disabled</button>
+          <button class="btn btn-secondary" type="button" disabled>Secondary, disabled</button>
         </div>
-        <div class="card">
-          <h3>Card surface</h3>
-          <p class="type-small" style="margin:0">Surface fill, 1px line border, 14px radius, 1.25rem padding. One primary action per view, always Cider Red.</p>
+      </section>
+
+      <section aria-labelledby="forms">
+        <h2 id="forms">Inputs, dropdowns &amp; toggles</h2>
+        <p>Native elements, styled — keyboard and screen-reader behaviour comes free. Errors use the red border plus a banner or helper text, never colour alone.</p>
+        <div class="demo-row" style="align-items:flex-start">
+          <label class="switch"><input type="checkbox" checked><span class="track"></span>Toggle on</label>
+          <label class="switch"><input type="checkbox"><span class="track"></span>Toggle off</label>
+          <label class="switch"><input type="checkbox" disabled><span class="track"></span>Toggle, disabled</label>
+        </div>
+        <div class="demo-row">
+          <input class="input" type="text" placeholder="Text input" aria-label="Text input example">
+          <input class="input" type="text" value="Invalid input" aria-invalid="true" aria-label="Invalid input example">
+          <input class="input" type="text" value="Disabled input" disabled aria-label="Disabled input example">
+        </div>
+        <div class="demo-row">
+          <select class="select" aria-label="Dropdown example">
+            <option>Dropdown, first option</option>
+            <option>Second option</option>
+            <option>Third option</option>
+          </select>
+          <select class="select" disabled aria-label="Disabled dropdown example">
+            <option>Dropdown, disabled</option>
+          </select>
         </div>
       </section>
     </div>

@@ -481,6 +481,133 @@ p { margin: 0; }
 .demo-band p { color: var(--muted); font-size: 0.95rem; }
 .demo-band strong { display: block; color: var(--ink); font-size: 1.05rem; margin-bottom: 2px; }
 
+/* ---------- Shared UI components ---------- */
+
+/* Banners — inline notices. Left accent stripe carries the status colour;
+   text stays neutral. Title + explanation. */
+.banner {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  border: 1.5px solid var(--line);
+  border-left: 4px solid var(--blue);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 16px 18px;
+}
+.banner strong { display: block; color: var(--ink); font-size: 0.98rem; margin-bottom: 2px; }
+.banner p { color: var(--muted); font-size: 0.92rem; }
+.banner-info { border-left-color: var(--blue); }
+.banner-ok { border-left-color: var(--moss); }
+.banner-warn { border-left-color: var(--amber); }
+.banner-err { border-left-color: var(--red); }
+
+/* Card subsections — sections inside a card separated by rules. */
+.card-section {
+  padding: 18px 28px;
+  border-top: 1.5px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.card-section:first-child { border-top: 0; }
+.card-section h3 { font-size: 1.05rem; }
+.card-section:last-child { padding-bottom: 24px; }
+
+/* Buttons — disabled state */
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+.btn:disabled:active { transform: none; }
+
+/* Text input */
+.input {
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid #d7dbe0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  width: 100%;
+  max-width: 320px;
+}
+.input::placeholder { color: #a3aab4; }
+.input:hover { border-color: #b8bec6; }
+.input:disabled { background: var(--surface); opacity: 0.6; cursor: not-allowed; }
+.input[aria-invalid="true"] { border-color: var(--red); }
+
+/* Dropdown — native select, styled */
+.select {
+  font: inherit;
+  color: var(--ink);
+  background: var(--white);
+  border: 1.5px solid #d7dbe0;
+  border-radius: 10px;
+  padding: 11px 36px 11px 14px;
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5 6 6.5 11 1.5' fill='none' stroke='%235B6472' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+}
+.select:hover { border-color: #b8bec6; }
+.select:disabled { opacity: 0.6; cursor: not-allowed; background-color: var(--surface); }
+
+/* Toggle switch — real checkbox, keyboard accessible */
+.switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-weight: 500;
+}
+.switch input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.switch .track {
+  position: relative;
+  flex-shrink: 0;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: #d7dbe0;
+  transition: background-color 0.15s ease;
+}
+.switch .track::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--white);
+  box-shadow: 0 1px 2px rgba(31, 41, 55, 0.25);
+  transition: transform 0.15s ease;
+}
+.switch input:checked + .track { background: var(--moss); }
+.switch input:checked + .track::after { transform: translateX(18px); }
+.switch input:focus-visible + .track {
+  outline: 3px solid var(--blue);
+  outline-offset: 3px;
+}
+.switch input:disabled + .track { opacity: 0.5; }
+.switch:has(input:disabled) { cursor: not-allowed; color: var(--muted); }
+
+/* Badges — pill chips carrying status colour */
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: .2rem .8rem;
+  font-size: .85rem;
+  font-weight: 600;
+}
+.badge-ok { background: var(--moss); color: var(--white); }
+.badge-warn { background: var(--amber); color: var(--white); }
+.badge-err { background: var(--red-deep); color: var(--white); }
+.badge-info { background: var(--blue); color: var(--white); }
+
 /* ---------- Footer ---------- */
 
 .site-footer {
